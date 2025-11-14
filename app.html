@@ -1,0 +1,170 @@
+<h1>Counter App</h1>
+<div style="text-align: center ;">
+  <h3 class="count">{{count}}</h3>
+  <div>
+    <button (click)="handleCounter('minus')" class="btn bg-red">Decrement</button>
+    <button (click)="handleCounter('reset')" class="btn bg-black">Reset</button>
+    <button (click)="handleCounter('plus')" class="btn bg-green">Increment</button>
+  </div>
+</div>
+<h1>Get and Set Input Field Value</h1>
+<h2>{{username}}</h2>
+<input value="{{username}}" #userNameField (input)="getUserName($event)" type="text" placeholder="enter User Name">
+<br><br>
+<button (click)="setUserName()">Set User Name</button>
+<button (click)="getUserNameWithTemplate(userNameField.value)">Get User Name</button>
+<h1>If else</h1>
+@if(val==10){
+<div style="background-color:blue;height:200px;width:200px;"></div>
+}
+
+
+<button (click)="hide()">Hide</button>
+<button (click)="show()">show</button>
+<button (click)="toggle()">Toggle</button>
+<button (click)="toggle()">{{display?'hide':'show'}}</button>
+@if(display){
+<div style="background-color:green;height:200px;width:200px;"></div>
+}
+<hr>
+<button (click)="toggleDivs()">ToggleDivs</button>
+@if(displayOneDiv){
+
+
+<div style="background-color:orange;width:100px;height:100px;">
+
+</div>
+}
+@else{
+<div style="background-color:red;width:100px;height:100px;">
+
+</div>
+}
+<h1>Switch case in Angular</h1>
+<button (click)="handleColor('red')">red</button>
+<button (click)="handleColor('green')">green</button>
+<button (click)="handleColor('blue')">blue</button>
+<button (click)="handleColor('yellow')">yellow</button>
+<input type="text" placeholder="enter color" (input)="changeColor($event)">
+@switch(color){
+@case('red'){
+<h1 style="background-color: red;">red</h1>
+}
+@case('blue'){
+<h1 style="background-color: blue;">blue</h1>
+}
+@case('yellow'){
+<h1 style="background-color: yellow;">yellow</h1>
+}
+@case('green'){
+<h1 style="background-color:green ;">green</h1>
+}@default {
+<h1 style="background-color:black;color:white ;">No color is match</h1>
+}
+}
+<h1>For Loop in Angular</h1>
+<h1>{{users[0]}}</h1>
+<h1>{{users[1]}}</h1>
+<h1>{{users[2]}}</h1>
+<h1>{{users[3]}}</h1>
+<h1>{{users[4]}}</h1>
+<hr>
+@for(user of users;track user){
+<h2>{{user}}</h2>
+
+}
+<hr>
+@for(student of students;track student.name;let id=$index){
+<h2>
+  <span>{{id}}</span>
+  <span> {{student.name}}</span>
+  <span> {{student.age}}</span>
+  <span> {{student.email}}</span>
+  <button (click)="getname(student.name)">get name</button>
+</h2>
+}
+<h1>Events in Angular</h1>
+<button name='login' (click)="handleEvent($event)">Click on button</button>
+<div (mouseenter)="handleEvent($event)" style="background-color:green;height:200px;width:200px;">
+</div>
+<br><br>
+<div (mouseleave)="handleEvent($event)" style="background-color:red;height:200px;width:200px;">
+</div>
+<br><br>
+<input (blur)="handleEvent($event)" (focus)="handleEvent($event)" (input)="handleEvent($event)" type="text" name="user">
+<br><br>
+<h1>Signals</h1>
+<!-- <h2>{{data}}</h2> -->
+<button (click)="updateValue('dec')">Decrement</button>
+<h2>{{counts()}}</h2>
+<button (click)="updateValue('inc')">Increment</button>
+<h1>Types with signals</h1>
+<h2>{{data()}}</h2>
+<button (click)="updateSignal()">Update</button>
+<!-- <h2>{{count1()}}</h2> -->
+<h2>Computed Signals</h2>
+<h1>{{z()}}</h1>
+<button (click)="updateCompute()">update</button>
+<button (click)="updateXValue()">update x value</button>
+<h1>Effects in Angular</h1>
+<h2>{{userName()}}</h2>
+<button (click)="userName.set('dhana')">Update User</button>
+<br>
+<br>
+<h2>{{count2()}}</h2>
+<button (click)="count2.set(count2()+1)">Update count</button>
+@if(displayHeading){
+<h2 style="background-color: skyblue;">Main Heading</h2>
+}
+<h1>For loop contextual Variables</h1>
+@for(user of users1;track user){
+<!-- @if($first||$last){
+<h3 style="background-color: blueviolet;">This is user N0: {{$index}} and name is {{user}}</h3>
+
+}@else{
+<h3>This is user N0: {{$index}} and name is {{user}}</h3>
+} -->
+@if($odd){
+<h3 style="background-color: blueviolet;">This is user N0: {{$index}} and name is {{user}}</h3>
+
+}@if($even){
+<h3 style="background-color: orange;">This is user N0: {{$index}} and name is {{user}}</h3>
+}
+}
+@empty(){
+No records found
+}
+<h1>Two way Binding</h1>
+<input type="text" [(ngModel)]="name" placeholder="enter name">
+<h1>{{name}}</h1>
+<br><br>
+<h1>To do list</h1>
+<input [(ngModel)]="task" type="text" placeholder="enter task name">
+<button (click)="addTask()">Add Task</button>
+<h2>{{task}}</h2>
+@for(task of taskList;track task.id){
+<ul class="task-list">
+  <li>{{task.id}}</li>
+  <li>{{task.name}}</li>
+  <li><button (click)="deleteTask(task.id)">Delete</button></li>
+</ul>
+
+}
+<h1 style="background-color: red;">Dynamic style</h1>
+<h1 [style.Color]="color1" [style.fontSize]="fontSize">Heading Tag</h1>
+<h1 [style.fontSize]="zoom ? fontSizeBig : fontSizeNormal">Heading Tag 2</h1>
+<button (click)="zoomToggle()">Zoom Toggle</button>
+<h1 *ngIf="show1">Directives</h1>
+<h1>*ngFor Directives in Angular </h1>
+<ul>
+  <li *ngFor='let student of students1'>
+    {{student}}
+  </li>
+</ul>
+<hr>
+<ul>
+  <li *ngFor="let student of studentData">
+    {{student.name}},{{student.age}},{{student.email}}
+  </li>
+
+</ul>
